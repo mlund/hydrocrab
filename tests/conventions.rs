@@ -4,7 +4,7 @@ mod common;
 
 use approx::assert_relative_eq;
 use common::{BOLTZMANN, EXACT, LEGACY, oracle_conditions, water_20c};
-use hydrobeads::{Model, Options, Primary, Properties, SigmaRange, compute};
+use hydrocrab::{Model, Options, Primary, Properties, SigmaRange, compute};
 use std::f64::consts::PI;
 use std::sync::OnceLock;
 
@@ -87,7 +87,7 @@ fn a_single_bead_spans_its_diameter() {
 #[test]
 fn repeated_calls_give_the_same_result() {
     let trimer = common::pdb_beads("oracle/trimer_skew/model.pdb", 5.0);
-    let run = || hydrobeads::compute_beads(&trimer, &oracle_conditions(), &EXACT).unwrap();
+    let run = || hydrocrab::compute_beads(&trimer, &oracle_conditions(), &EXACT).unwrap();
     let (first, second) = (run(), run());
     // Not bitwise: parallel reductions may split differently between runs.
     assert_relative_eq!(
@@ -106,7 +106,7 @@ fn repeated_calls_give_the_same_result() {
 fn legacy_constants_are_hydropro_s() {
     // Quirk #2. s/D_t = M(1 − v̄ρ)/RT and [η] ∝ N_A, independent of everything else.
     let trimer = common::pdb_beads("oracle/trimer_skew/model.pdb", 5.0);
-    let run = |options| hydrobeads::compute_beads(&trimer, &oracle_conditions(), options).unwrap();
+    let run = |options| hydrocrab::compute_beads(&trimer, &oracle_conditions(), options).unwrap();
     let (exact, legacy) = (run(&EXACT), run(&LEGACY));
 
     let s_per_dt = |p: &Properties| p.sedimentation_coefficient / p.translational_diffusion;

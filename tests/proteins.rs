@@ -4,7 +4,7 @@ mod common;
 
 use approx::assert_relative_eq;
 use common::{CM, CM2_PER_S, CM3_PER_G, LEGACY, printed, printed_all};
-use hydrobeads::{Conditions, Model, Options, Primary, Properties, Structure, compute};
+use hydrocrab::{Conditions, Model, Options, Primary, Properties, Structure, compute};
 use std::sync::OnceLock;
 
 /// Printed to 4 significant figures.
@@ -161,7 +161,7 @@ fn model_radius_must_be_positive() {
         &LYSOZYME,
         &Options::default(),
     );
-    assert_eq!(result, Err(hydrobeads::Error::InvalidModel));
+    assert_eq!(result, Err(hydrocrab::Error::InvalidModel));
 }
 
 #[test]

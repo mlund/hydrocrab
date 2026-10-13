@@ -4,7 +4,7 @@ mod common;
 
 use approx::assert_relative_eq;
 use common::{BOLTZMANN, CM2_PER_S, LEGACY, oracle_conditions, pdb_beads, printed};
-use hydrobeads::{Bead, Conditions, Error, Options, compute_beads};
+use hydrocrab::{Bead, Conditions, Error, Options, compute_beads};
 use std::f64::consts::PI;
 
 const fn water_20c() -> Conditions {

@@ -3,7 +3,7 @@
 mod common;
 
 use common::{CM, CM2_PER_S, CM3_PER_G, LEGACY, oracle_conditions, printed, printed_all};
-use hydrobeads::{Model, Options, Primary, Properties, SigmaRange, compute};
+use hydrocrab::{Model, Options, Primary, Properties, SigmaRange, compute};
 
 /// Printed to 4 significant figures.
 const PRINTED: f64 = 6e-4;
@@ -112,7 +112,7 @@ fn sphere_shell_matches_original() {
 #[test]
 fn lysozyme_residue_shell_matches_original() {
     let model = Model::shell(Primary::Residues, 4.8e-10, SigmaRange::Auto);
-    let conditions = hydrobeads::Conditions {
+    let conditions = hydrocrab::Conditions {
         temperature: 293.15,
         viscosity: 1.0e-3,
         molar_mass: 14.32,
@@ -185,11 +185,11 @@ fn unusable_sigmas_are_errors_not_crashes() {
         min: 20.0e-10,
         max: 30.0e-10,
     };
-    assert_eq!(run(too_large), Err(hydrobeads::Error::EmptyShell));
+    assert_eq!(run(too_large), Err(hydrocrab::Error::EmptyShell));
     let too_small = SigmaRange::Linear {
         count: 2,
         min: 1.0e-14,
         max: 2.0e-14,
     };
-    assert_eq!(run(too_small), Err(hydrobeads::Error::OutOfMemory));
+    assert_eq!(run(too_small), Err(hydrocrab::Error::OutOfMemory));
 }

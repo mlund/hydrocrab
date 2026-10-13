@@ -4,7 +4,7 @@
 // Test-only: a malformed fixture should fail loudly.
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use hydrobeads::{Bead, Conditions};
+use hydrocrab::{Bead, Conditions};
 use std::path::PathBuf;
 
 const ANGSTROM: f64 = 1e-10;
@@ -68,8 +68,8 @@ pub const CM: f64 = 1e-2;
 pub const CM2_PER_S: f64 = 1e-4;
 pub const CM3_PER_G: f64 = 1e-3;
 
-pub fn structure(relative: &str) -> hydrobeads::Structure {
-    hydrobeads::Structure::from_pdb(&std::fs::read_to_string(fixture(relative)).unwrap()).unwrap()
+pub fn structure(relative: &str) -> hydrocrab::Structure {
+    hydrocrab::Structure::from_pdb(&std::fs::read_to_string(fixture(relative)).unwrap()).unwrap()
 }
 
 /// 20 °C water (0.01 P) and density 1 g/cm³, as in all of HYDROPRO's examples.
@@ -86,11 +86,11 @@ pub const fn water_20c(molar_mass_dalton: f64, specific_volume_cm3_per_g: f64) -
 /// J/K, CODATA 2018 exact.
 pub const BOLTZMANN: f64 = 1.380_649e-23;
 
-pub const EXACT: hydrobeads::Options = hydrobeads::Options {
-    conventions: hydrobeads::Conventions::Exact,
+pub const EXACT: hydrocrab::Options = hydrocrab::Options {
+    conventions: hydrocrab::Conventions::Exact,
     volume_correction: false,
 };
-pub const LEGACY: hydrobeads::Options = hydrobeads::Options {
-    conventions: hydrobeads::Conventions::Hydropro2011,
+pub const LEGACY: hydrocrab::Options = hydrocrab::Options {
+    conventions: hydrocrab::Conventions::Hydropro2011,
     volume_correction: false,
 };
