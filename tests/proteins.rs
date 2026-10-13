@@ -3,16 +3,9 @@
 mod common;
 
 use approx::assert_relative_eq;
-use common::{CM, CM2_PER_S, CM3_PER_G, printed, printed_all};
-use hydrobeads::{
-    Conditions, Conventions, Model, Options, Primary, Properties, Structure, compute,
-};
+use common::{CM, CM2_PER_S, CM3_PER_G, LEGACY, printed, printed_all};
+use hydrobeads::{Conditions, Model, Options, Primary, Properties, Structure, compute};
 use std::sync::OnceLock;
-
-const LEGACY: Options = Options {
-    conventions: Conventions::Hydropro2011,
-    volume_correction: false,
-};
 
 /// Printed to 4 significant figures.
 const PRINTED: f64 = 6e-4;

@@ -2,13 +2,8 @@
 
 mod common;
 
-use common::{CM, CM2_PER_S, CM3_PER_G, oracle_conditions, printed, printed_all};
-use hydrobeads::{Conventions, Model, Options, Primary, Properties, SigmaRange, compute};
-
-const LEGACY: Options = Options {
-    conventions: Conventions::Hydropro2011,
-    volume_correction: false,
-};
+use common::{CM, CM2_PER_S, CM3_PER_G, LEGACY, oracle_conditions, printed, printed_all};
+use hydrobeads::{Model, Options, Primary, Properties, SigmaRange, compute};
 
 /// Printed to 4 significant figures.
 const PRINTED: f64 = 6e-4;
@@ -142,9 +137,9 @@ fn igm_residue_shell_matches_original() {
     )
     .unwrap();
 
-    // Same σ and shell sizes as the original, and D_t and [η] match to print precision. The
-    // original sums rotational friction in single precision about a box corner ~300 Å from
-    // this long molecule, so its rotation is good to only ~3e-3 (quirks #14).
+    // Same σ and shell sizes as the original, and D_t and [η] match to print precision, but
+    // rotation differs by up to 3e-3. Suspected: the original's single-precision friction
+    // about a box corner ~300 Å from this long molecule (quirk #14, unverified).
     assert_matches_original(&props, "IgM48-2-res.txt", 3e-3, 3e-3);
 }
 

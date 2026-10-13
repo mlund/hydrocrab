@@ -82,3 +82,15 @@ pub const fn water_20c(molar_mass_dalton: f64, specific_volume_cm3_per_g: f64) -
         solvent_density: 1000.0,
     }
 }
+
+/// J/K, CODATA 2018 exact.
+pub const BOLTZMANN: f64 = 1.380_649e-23;
+
+pub const EXACT: hydrobeads::Options = hydrobeads::Options {
+    conventions: hydrobeads::Conventions::Exact,
+    volume_correction: false,
+};
+pub const LEGACY: hydrobeads::Options = hydrobeads::Options {
+    conventions: hydrobeads::Conventions::Hydropro2011,
+    volume_correction: false,
+};

@@ -3,11 +3,9 @@
 mod common;
 
 use approx::assert_relative_eq;
-use common::{CM2_PER_S, oracle_conditions, pdb_beads, printed};
-use hydrobeads::{Bead, Conditions, Conventions, Error, Options, compute_beads};
+use common::{BOLTZMANN, CM2_PER_S, LEGACY, oracle_conditions, pdb_beads, printed};
+use hydrobeads::{Bead, Conditions, Error, Options, compute_beads};
 use std::f64::consts::PI;
-
-const BOLTZMANN: f64 = 1.380_649e-23; // J/K, CODATA 2018 exact
 
 const fn water_20c() -> Conditions {
     Conditions {
@@ -58,11 +56,6 @@ fn single_sphere_without_rotational_friction_is_rejected() {
     let result = compute_beads(&sphere, &water_20c(), &Options::default());
     assert!(matches!(result, Err(Error::DegenerateRotation)));
 }
-
-const LEGACY: Options = Options {
-    conventions: Conventions::Hydropro2011,
-    volume_correction: false,
-};
 
 // Printed to 4 significant figures.
 const PRINTED: f64 = 6e-4;

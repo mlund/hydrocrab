@@ -68,3 +68,16 @@
     Calculation for minibead radius :   6.56     Number of minibeads :    865
     Calculation for minibead radius :   5.79     Number of minibeads :   1203
     Calculation for minibead radius :   5.02     Number of minibeads :   1818
+  
+ Shell model extrapolations
+  
+ Most important properies (full results in -res.txt file) 
+    Radius of gyration of primay model  :   1.2707636E-06
+    Volume of primary model             :   1.3833766E-18
+    Translational diffusion coefficient :   1.6866723E-07
+    Intrinsic viscosity                 :    14.60917    
+    Longest relaxation time             :   3.3193878E-06
+  
+ Write other (summary, Hydrofit,...) files
+ End of the present case
+ ========================================

@@ -16,14 +16,22 @@
 | 11 | All alternate locations (altLoc) are kept | duplicate, nearly coincident beads | first location (blank or `A`) | all |
 | 12 | π = 3.1416 in unit conversions | ~2×10⁻⁶ relative | f64 π | f64 π (below printed precision; not reproduced) |
 | 13 | Shell-model centre of diffusion reported in the filling's shifted frame | origin depends on the box | input frame | shifted |
-| 14 | Single-precision friction and LU about a box corner | rotation of long models (IgM, ~300 Å) good to only ~3×10⁻³; shell sizes and σ unaffected | f64 about the centroid | f64 (not reproduced) |
+| 14 | Single-precision friction and LU about a box corner | **unverified:** IgM rotation (D_r, τ) differs from ours by up to 3×10⁻³ although σ, shell sizes, D_t and [η] agree; the original reproduces its own output to ~3×10⁻⁴ across CPUs, so the gap is systematic. Single precision is the suspected cause | f64 about the centroid | f64 (not reproduced) |
+| 15 | Longest distance over bead pairs only | 0 for a one-bead model | includes each bead's diameter | pairs only |
 | 9 | Hydrogen test checks column 14 only | `H` in column 13 kept | element column 77–78 if present, else name | column 14 |
 
 Oracle observation: mode-4 lysozyme under emulation reproduces all printed scalars exactly;
 small Dtr couplings differ in the 3rd–4th digit (single-precision cancellation). Compare
 those relative to the block scale, not elementwise.
 
-Item 15 of the test plan pins the size of 1 and 2 on lysozyme mode 2 from a hand calculation.
+Pinned in `tests/conventions.rs`:
+
+- #1: a rotation radius has `a³ ∝ kTτ`, independent of k, so legacy/exact = `a_cm^−0.001`
+  (1.0156 for lysozyme); observed to 5×10⁻⁴, the rest being the origin-dependent floor (#3).
+- #2: `s/D_t` scales as `1/R` and `[η]` as `N_A`, so their legacy/exact ratios are exact.
+- #4/#5: for a sphere `6 D_r τ_h = 1`. With automatic σ, exact gives 0.999, legacy 1.04.
+  Against Stokes, exact D_r is 0.9 % off and legacy's (finest shell) 0.2 %: extrapolating
+  D_r buys consistency with τ_h, not accuracy.
 
 ## Rotation of degenerate bead models
 
