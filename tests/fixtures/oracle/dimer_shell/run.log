@@ -1,0 +1,56 @@
+ ========================================
+ Case: dimer_shell                   
+ Input file: hydropro.dat                  
+ Generic file name:           dimer_shell         
+ Main results file: dimer_shell-res.txt           
+ Type of hydropro calculation : 2
+ Residue-level primary model; non-overlapping shell model
+ Radius of elements in primary model :10.00 Angs.
+  
+ Reading atomic coordinates from file : model.pdb                     
+ Taking C-alpha atoms
+
+ Physical constants from data file:
+ T = 293.2 K ;   eta = 0.0100 poise
+
+ Other physical constants from data file:
+ Molecular weight  =   10000.
+ Specific volume   = 0.730 cm3/g
+ Solution density  = 1.000 g/cm3
+  
+  
+ Number of elements in primary model :            2
+
+
+ Buiding shell models for  3 values of minibead radius
+    between  1.50 and  2.50 Angs, increment  0.50
+ Building shell for minibead radius :   2.50
+ Building shell for minibead radius :   2.00
+ Building shell for minibead radius :   1.50
+  
+ Write graphics files for primary model
+  Generating pseudo-PDB file for dimer_shell-pri               
+   * Output file will be :dimer_shell-pri.bea           
+  Generating static VRML  file for dimer_shell-pri               
+   * Output file will be :dimer_shell-pri.vrml          
+  
+ Calculate non-hydrodynamic properties
+   -- Calculate longest distance
+
+ Number of values of minibead radii:   3
+    Calculation for minibead radius :   2.50     Number of minibeads :     74
+    Calculation for minibead radius :   2.00     Number of minibeads :    131
+    Calculation for minibead radius :   1.50     Number of minibeads :    246
+  
+ Shell model extrapolations
+  
+ Most important properies (full results in -res.txt file) 
+    Radius of gyration of primay model  :   1.1273344E-07
+    Volume of primary model             :   9.2519780E-21
+    Translational diffusion coefficient :   1.5779736E-06
+    Intrinsic viscosity                 :    1.683941    
+    Longest relaxation time             :   3.4763350E-09
+  
+ Write other (summary, Hydrofit,...) files
+ End of the present case
+ ========================================

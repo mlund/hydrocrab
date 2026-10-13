@@ -60,27 +60,32 @@ pub struct Geometry {
 }
 
 impl Geometry {
-    pub fn of_beads(beads: &[Bead], grid: Grid) -> Result<Self, Error> {
+    pub fn of_beads(
+        beads: &[Bead],
+        grid: Grid,
+        includes_single_beads: bool,
+    ) -> Result<Self, Error> {
         let (volume, radius_of_gyration) = fill(beads, grid)?;
         Ok(Self {
             volume,
             radius_of_gyration,
-            longest_distance: longest_distance(beads),
+            longest_distance: Self::longest_distance(beads, includes_single_beads),
         })
     }
-}
 
-/// Largest surface-to-surface extent, over pairs and single beads.
-fn longest_distance(beads: &[Bead]) -> f64 {
-    beads
-        .iter()
-        .enumerate()
-        .flat_map(|(i, a)| {
-            beads[i..]
-                .iter()
-                .map(move |b| (a.centre() - b.centre()).norm() + a.radius + b.radius)
-        })
-        .fold(0.0, f64::max)
+    /// Largest surface-to-surface extent over pairs, and over single beads if asked.
+    pub fn longest_distance(beads: &[Bead], includes_single_beads: bool) -> f64 {
+        let skip = usize::from(!includes_single_beads);
+        beads
+            .iter()
+            .enumerate()
+            .flat_map(|(i, a)| {
+                beads[i + skip..]
+                    .iter()
+                    .map(move |b| (a.centre() - b.centre()).norm() + a.radius + b.radius)
+            })
+            .fold(0.0, f64::max)
+    }
 }
 
 /// `(volume, radius of gyration)` of the union of beads.
@@ -120,7 +125,8 @@ fn fill(beads: &[Bead], grid: Grid) -> Result<(f64, f64), Error> {
     }
 }
 
-fn radius_of_gyration(points: &[Vector3<f64>]) -> f64 {
+/// Point-mass radius of gyration.
+pub fn radius_of_gyration(points: &[Vector3<f64>]) -> f64 {
     let n = points.len().max(1) as f64;
     let mean = points.iter().sum::<Vector3<f64>>() / n;
     (points

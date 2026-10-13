@@ -25,7 +25,22 @@ pub struct Policy {
     pub volume_grid: Grid,
     /// Keep every alternate location of an atom; HYDROPRO does, giving duplicate beads.
     pub all_alternate_locations: bool,
+    /// HYDROPRO's atom selection: hydrogens by name column 14 only, water only as `HETATM HOH`.
+    pub legacy_atom_selection: bool,
+    /// Lattice volume per filling sphere, in units of σ³: `4√2` for close packing; HYDROPRO
+    /// uses `(4/3)π/0.739` with its float constants.
+    pub filling_volume_per_sphere: f64,
+    /// Extrapolate D_r with the other shell properties; HYDROPRO takes it at the smallest σ.
+    pub extrapolate_rotational_diffusion: bool,
+    /// Shell-model centre of diffusion in the input frame; HYDROPRO's is shifted (quirk #13).
+    pub shell_centre_in_input_frame: bool,
+    /// Longest distance counts a single bead's diameter; HYDROPRO's gives 0 for one bead.
+    pub longest_distance_includes_single_beads: bool,
 }
+
+/// HYDROPRO's literal π.
+#[allow(clippy::approx_constant)]
+const HYDROPRO_PI: f64 = 3.1416;
 
 const BOLTZMANN: f64 = 1.380_649e-23;
 const AVOGADRO: f64 = 6.022_140_76e23;
@@ -43,6 +58,11 @@ impl From<Conventions> for Policy {
                 harmonic_radius_of_mean_time: true,
                 volume_grid: Grid::CellCentres,
                 all_alternate_locations: false,
+                legacy_atom_selection: false,
+                filling_volume_per_sphere: 4.0 * std::f64::consts::SQRT_2,
+                extrapolate_rotational_diffusion: true,
+                shell_centre_in_input_frame: true,
+                longest_distance_includes_single_beads: true,
             },
             Conventions::Hydropro2011 => Self {
                 boltzmann: 1.3805e-23,
@@ -54,6 +74,11 @@ impl From<Conventions> for Policy {
                 harmonic_radius_of_mean_time: false,
                 volume_grid: Grid::Hydropro2011,
                 all_alternate_locations: true,
+                legacy_atom_selection: true,
+                filling_volume_per_sphere: 1.3333 * HYDROPRO_PI / 0.739,
+                extrapolate_rotational_diffusion: false,
+                shell_centre_in_input_frame: false,
+                longest_distance_includes_single_beads: false,
             },
         }
     }

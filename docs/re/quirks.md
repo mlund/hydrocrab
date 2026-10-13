@@ -15,6 +15,8 @@
 | 10 | Bead-mode R_g: the grid's scratch file isn't rewound between refinements, so R_g uses the first n points written over all passes (coarse ones first) | lysozyme R_g 15.42 Å instead of 16.34 Å for the accepted grid; correct only if the first grid is accepted | R_g of the accepted grid's points | stale points |
 | 11 | All alternate locations (altLoc) are kept | duplicate, nearly coincident beads | first location (blank or `A`) | all |
 | 12 | π = 3.1416 in unit conversions | ~2×10⁻⁶ relative | f64 π | f64 π (below printed precision; not reproduced) |
+| 13 | Shell-model centre of diffusion reported in the filling's shifted frame | origin depends on the box | input frame | shifted |
+| 14 | Single-precision friction and LU about a box corner | rotation of long models (IgM, ~300 Å) good to only ~3×10⁻³; shell sizes and σ unaffected | f64 about the centroid | f64 (not reproduced) |
 | 9 | Hydrogen test checks column 14 only | `H` in column 13 kept | element column 77–78 if present, else name | column 14 |
 
 Oracle observation: mode-4 lysozyme under emulation reproduces all printed scalars exactly;

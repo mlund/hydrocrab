@@ -1,0 +1,70 @@
+ ========================================
+ Case: 4.8-IgM                       
+ Input file: hydropro.dat                  
+ Generic file name:           IgM48-2             
+ Main results file: IgM48-2-res.txt               
+ Type of hydropro calculation : 2
+ Residue-level primary model; non-overlapping shell model
+ Radius of elements in primary model : 4.80 Angs.
+ Number and values of minibead sizes are estimated by the program
+  
+ Reading atomic coordinates from file : 2rcj.pdb                      
+ Taking C-alpha atoms
+
+ Physical constants from data file:
+ T = 293.2 K ;   eta = 0.0100 poise
+
+ Other physical constants from data file:
+ Molecular weight  =  950000.
+ Specific volume   = 0.720 cm3/g
+ Solution density  = 1.000 g/cm3
+  
+ Scattering calculation. Automatic data
+ Distribution of distances. Automatic data
+  
+ Number of elements in primary model :         7514
+ Estimation of first and last sigma for the shell extrapolation
+  ...Estimation of first (largest) sigma
+    Finding sigma so that N is between  200 and  400
+    For sigma=12.628 the number of minibeads is N=  126
+    For sigma= 7.992 the number of minibeads is N=  455
+    For sigma=10.809 the number of minibeads is N=  199
+    For sigma= 8.856 the number of minibeads is N=  352
+  ...Estimation of last (smallest) sigma
+    Finding sigma so that N is between 1800 and 2000
+    For sigma= 5.647 the number of minibeads is N= 1288
+    For sigma= 3.574 the number of minibeads is N= 4540
+    For sigma= 4.834 the number of minibeads is N= 2053
+    For sigma= 5.900 the number of minibeads is N= 1128
+    For sigma= 5.173 the number of minibeads is N= 1682
+    For sigma= 4.743 the number of minibeads is N= 2150
+    For sigma= 5.022 the number of minibeads is N= 1818
+
+
+ Buiding shell models for  6 values of minibead radius
+    between  5.02 and  8.86 Angs, increment  0.77
+ Building shell for minibead radius :   8.86
+ Building shell for minibead radius :   8.09
+ Building shell for minibead radius :   7.32
+ Building shell for minibead radius :   6.56
+ Building shell for minibead radius :   5.79
+ Building shell for minibead radius :   5.02
+  
+ Write graphics files for primary model
+  Generating pseudo-PDB file for IgM48-2-pri                   
+   * Output file will be :IgM48-2-pri.bea               
+  Generating static VRML  file for IgM48-2-pri                   
+   * Output file will be :IgM48-2-pri.vrml              
+  
+ Calculate non-hydrodynamic properties
+   -- Calculate longest distance
+   -- Calculate scattering factor
+   -- Calculate distribution of distances
+
+ Number of values of minibead radii:   6
+    Calculation for minibead radius :   8.86     Number of minibeads :    352
+    Calculation for minibead radius :   8.09     Number of minibeads :    450
+    Calculation for minibead radius :   7.32     Number of minibeads :    642
+    Calculation for minibead radius :   6.56     Number of minibeads :    865
+    Calculation for minibead radius :   5.79     Number of minibeads :   1203
+    Calculation for minibead radius :   5.02     Number of minibeads :   1818

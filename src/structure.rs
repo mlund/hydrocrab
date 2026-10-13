@@ -22,6 +22,9 @@ pub struct Atom {
     pub hetero: bool,
     /// PDB altLoc, column 17; blank if the atom has a single position.
     pub alternate_location: char,
+    /// Element symbol, columns 77–78; empty if absent or not alphabetic (old-format files
+    /// put serial numbers there).
+    pub element: String,
 }
 
 impl Atom {
@@ -33,6 +36,7 @@ impl Atom {
             residue_name: residue_name.to_string(),
             hetero,
             alternate_location: ' ',
+            element: String::new(),
         }
     }
 }
@@ -69,5 +73,11 @@ fn parse_atom(line: &str) -> Option<Atom> {
         residue_name: line.get(17..20)?.trim().to_string(),
         hetero: line.starts_with("HETATM"),
         alternate_location: line.get(16..17)?.chars().next().unwrap_or(' '),
+        element: line
+            .get(76..)
+            .map(|tail| tail.get(..2).unwrap_or(tail).trim())
+            .filter(|e| !e.is_empty() && e.chars().all(|c| c.is_ascii_alphabetic()))
+            .unwrap_or_default()
+            .to_string(),
     })
 }

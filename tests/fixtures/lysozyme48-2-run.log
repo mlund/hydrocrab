@@ -1,0 +1,65 @@
+ ========================================
+ Case: 4.8-lysozyme                  
+ Input file: hydropro.dat                  
+ Generic file name:           lysozyme48-2        
+ Main results file: lysozyme48-2-res.txt          
+ Type of hydropro calculation : 2
+ Residue-level primary model; non-overlapping shell model
+ Radius of elements in primary model : 4.80 Angs.
+ Number and values of minibead sizes are estimated by the program
+  
+ Reading atomic coordinates from file : 6lyz.pdb                      
+ Taking C-alpha atoms
+
+ Physical constants from data file:
+ T = 293.2 K ;   eta = 0.0100 poise
+
+ Other physical constants from data file:
+ Molecular weight  =   14320.
+ Specific volume   = 0.702 cm3/g
+ Solution density  = 1.000 g/cm3
+  
+ Scattering calculation. Maximum q, number of values: 2.000E+07  21
+ Distribution of distances. Maximum distance, number of intervals 6.000E-07  30
+ Covolume calculation, Number of trials   1000
+  
+ Number of elements in primary model :          129
+ Estimation of first and last sigma for the shell extrapolation
+  ...Estimation of first (largest) sigma
+    Finding sigma so that N is between  200 and  400
+    For sigma= 1.375 the number of minibeads is N=  860
+    For sigma= 2.172 the number of minibeads is N=  279
+  ...Estimation of last (smallest) sigma
+    Finding sigma so that N is between 1800 and 2000
+    For sigma= 0.615 the number of minibeads is N= 4754
+    For sigma= 0.971 the number of minibeads is N= 1814
+
+
+ Buiding shell models for  6 values of minibead radius
+    between  0.97 and  2.17 Angs, increment  0.24
+ Building shell for minibead radius :   2.17
+ Building shell for minibead radius :   1.93
+ Building shell for minibead radius :   1.69
+ Building shell for minibead radius :   1.45
+ Building shell for minibead radius :   1.21
+ Building shell for minibead radius :   0.97
+  
+ Write graphics files for primary model
+  Generating pseudo-PDB file for lysozyme48-2-pri              
+   * Output file will be :lysozyme48-2-pri.bea          
+  Generating static VRML  file for lysozyme48-2-pri              
+   * Output file will be :lysozyme48-2-pri.vrml         
+  
+ Calculate non-hydrodynamic properties
+   -- Calculate longest distance
+   -- Calculate covolume
+   -- Calculate scattering factor
+   -- Calculate distribution of distances
+
+ Number of values of minibead radii:   6
+    Calculation for minibead radius :   2.17     Number of minibeads :    279
+    Calculation for minibead radius :   1.93     Number of minibeads :    398
+    Calculation for minibead radius :   1.69     Number of minibeads :    535
+    Calculation for minibead radius :   1.45     Number of minibeads :    781
+    Calculation for minibead radius :   1.21     Number of minibeads :   1117
+    Calculation for minibead radius :   0.97     Number of minibeads :   1814

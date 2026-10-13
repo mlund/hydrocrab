@@ -20,6 +20,8 @@ jobs:
       run: cargo clippy --all-targets -- -D warnings
     - name: Test
       run: cargo test --release
+    - name: Slow tests, one at a time to bound memory
+      run: cargo test --release -- --ignored --test-threads=1
 
   wasm:
     runs-on: ubuntu-latest

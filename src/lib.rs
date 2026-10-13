@@ -6,12 +6,14 @@
 
 mod constants;
 mod diffusion;
+mod extrapolation;
 mod friction;
 mod geometry;
 mod hydrodynamics;
 mod mobility;
 mod primary;
 mod radii;
+mod shell;
 mod structure;
 mod viscosity;
 
@@ -63,12 +65,63 @@ pub enum Conventions {
     Hydropro2011,
 }
 
-/// How a structure becomes a hydrodynamic model (HYDROPRO's calculation types).
+/// How a structure becomes a hydrodynamic model. HYDROPRO's calculation types are
+/// atoms/residues × shell/beads: 1 = atomic shell, 2 = residue shell, 4 = residue beads.
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Model {
-    /// One bead of the given radius (m) per residue, used directly (type 4).
-    ResidueBeads { radius: f64 },
+pub struct Model {
+    pub primary: Primary,
+    /// Radius of every primary bead (m); HYDROPRO's AER, e.g. 2.9, 4.8 or 6.1 Å for types 1, 2, 4.
+    pub radius: f64,
+    pub representation: Representation,
+}
+
+impl Model {
+    pub const fn beads(primary: Primary, radius: f64) -> Self {
+        Self {
+            primary,
+            radius,
+            representation: Representation::Beads,
+        }
+    }
+
+    pub const fn shell(primary: Primary, radius: f64, sigma: SigmaRange) -> Self {
+        Self {
+            primary,
+            radius,
+            representation: Representation::Shell(sigma),
+        }
+    }
+}
+
+/// Which atoms become primary beads.
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Primary {
+    /// Cα of amino acids, P of nucleotides.
+    Residues,
+    /// Every non-hydrogen atom except water.
+    Atoms,
+}
+
+/// How primary beads enter the hydrodynamics.
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Representation {
+    /// Directly, overlapping beads included.
+    Beads,
+    /// As shells of minibeads of radius σ around their union, extrapolated to σ → 0.
+    Shell(SigmaRange),
+}
+
+/// Minibead radii σ for shell models.
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum SigmaRange {
+    /// Six values chosen from shell sizes of about 300 and 1900 minibeads.
+    Auto,
+    /// `count` evenly spaced values in `[min, max]` (m).
+    Linear { count: usize, min: f64, max: f64 },
 }
 
 /// Calculation options; the default reproduces the published method with exact arithmetic.
@@ -152,6 +205,12 @@ pub enum Error {
     /// The grid estimate of volume and radius of gyration found no stable spacing.
     #[error("volume grid did not converge")]
     VolumeNotConverged,
+    /// No minibead radius gave a shell of the intended size; give the range explicitly.
+    #[error("automatic minibead radius search failed; use SigmaRange::Linear")]
+    SigmaSearchFailed,
+    /// A minibead radius too large for any minibead to fit inside the primary model.
+    #[error("minibead radius too large: empty shell")]
+    EmptyShell,
 }
 
 /// Properties of a macromolecule from its structure.
@@ -162,15 +221,22 @@ pub fn compute(
     options: &Options,
 ) -> Result<Properties, Error> {
     validate_conditions(conditions)?;
+    if !(model.radius.is_finite() && model.radius > 0.0) {
+        return Err(Error::InvalidModel);
+    }
     let policy = constants::Policy::from(options.conventions);
-    match *model {
-        Model::ResidueBeads { radius } => {
-            if !(radius.is_finite() && radius > 0.0) {
-                return Err(Error::InvalidModel);
-            }
-            let beads = primary::residue_beads(structure, radius, policy.all_alternate_locations);
-            validate_beads(&beads)?;
-            bead_model(&beads, conditions, &policy, options.volume_correction)
+    let primary = match model.primary {
+        Primary::Residues => primary::residue_beads(structure, model.radius, &policy),
+        Primary::Atoms => primary::atomic_beads(structure, model.radius, &policy),
+    };
+    validate_beads(&primary)?;
+    match model.representation {
+        Representation::Beads => {
+            bead_model(&primary, conditions, &policy, options.volume_correction)
+        }
+        Representation::Shell(sigma) => {
+            let sigmas = sigma.resolve(&primary)?;
+            extrapolation::shell_model(&primary, &sigmas, conditions, &policy)
         }
     }
 }
@@ -195,7 +261,11 @@ fn bead_model(
 ) -> Result<Properties, Error> {
     let hydrodynamics =
         hydrodynamics::Hydrodynamics::of_beads(beads, conditions, policy, volume_correction)?;
-    let geometry = geometry::Geometry::of_beads(beads, policy.volume_grid)?;
+    let geometry = geometry::Geometry::of_beads(
+        beads,
+        policy.volume_grid,
+        policy.longest_distance_includes_single_beads,
+    )?;
     Ok(radii::properties(
         &hydrodynamics,
         &geometry,
