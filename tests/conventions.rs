@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! What `Conventions::Exact` fixes relative to `Hydropro2011` (`docs/re/quirks.md`).
 
 mod common;

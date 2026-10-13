@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Everything that differs between `Conventions`, resolved once so the pipeline has no branches.
 
 use crate::Conventions;

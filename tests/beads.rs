@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Seam S1: `compute_beads`, the rigid bead-model entry point.
 
 mod common;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Hydrodynamic properties of a rigid bead model, before any sphere-equivalent conversion.
 
 use crate::constants::Policy;

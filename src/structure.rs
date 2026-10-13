@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Atomic structure and HYDROPRO's choice of primary elements (`docs/re/primary.md`).
 
 use crate::Error;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Seam S2 for shell models: `compute` with σ → 0 extrapolation.
 
 mod common;

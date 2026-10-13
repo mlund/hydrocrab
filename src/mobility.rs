@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Hydrodynamic interaction between beads (`docs/re/rpy.md`), reduced to a 12×12 matrix.
 //!
 //! Every property needs only `Vᵀ B⁻¹ V`, the bead friction `B⁻¹` projected on 12 vectors

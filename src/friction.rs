@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Rigid-body friction (`docs/re/friction_diffusion.md`).
 
 use crate::mobility::{BASIS, Gram};

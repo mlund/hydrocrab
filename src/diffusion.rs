@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Diffusion tensor at the centre of diffusion (`docs/re/friction_diffusion.md`).
 
 use crate::Error;

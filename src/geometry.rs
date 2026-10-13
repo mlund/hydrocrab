@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Size and shape of a bead model: volume and radius of gyration of the union of spheres by
 //! grid counting, and longest extent (`docs/re/volume_rg.md`).
 

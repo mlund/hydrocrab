@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Shell models at several minibead radii σ, extrapolated to σ → 0
 //! (`docs/re/extrapolation.md`).
 

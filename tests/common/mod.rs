@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Readers for reference output of the original program (`tests/fixtures`).
 
 #![allow(dead_code)] // each test binary uses a different subset

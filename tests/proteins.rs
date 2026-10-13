@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Seam S2: `compute`, from a PDB structure and a HYDROPRO model.
 
 mod common;

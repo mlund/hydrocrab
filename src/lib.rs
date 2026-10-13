@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Hydrodynamic properties of rigid macromolecules from bead and shell models.
 //!
 //! Clean-room reimplementation of the HYDROPRO 10 method (Ortega, Amorós and

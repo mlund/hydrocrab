@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Filling and shell models of a primary model (`docs/re/shell.md`).
 
 use crate::geometry::radius_of_gyration;

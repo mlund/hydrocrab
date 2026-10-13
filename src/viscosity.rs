@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Intrinsic viscosity (`docs/re/viscosity.md`).
 //!
 //! The orientation-averaged power dissipated by beads held rigidly in a straining flow, per

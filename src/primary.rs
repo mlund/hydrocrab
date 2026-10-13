@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! HYDROPRO's primary model: which atoms become beads (`docs/re/primary.md`).
 
 use crate::constants::Policy;

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! Physical properties and their equivalent-sphere radii (`docs/re/units_radii.md`).
 
 use crate::constants::Policy;

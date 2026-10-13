@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0
+
 //! HYDROPRO's example calculations, timed. Data for any later f32/GPU decision.
 
 #![allow(clippy::unwrap_used)] // benchmark setup: failure should stop the run
