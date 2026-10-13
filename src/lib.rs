@@ -70,13 +70,16 @@ pub enum Conventions {
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Model {
+    /// Residues are coarser and faster; atoms resolve the surface.
     pub primary: Primary,
     /// Radius of every primary bead (m); HYDROPRO's AER, e.g. 2.9, 4.8 or 6.1 Å for types 1, 2, 4.
     pub radius: f64,
+    /// Shells avoid counting overlapping beads twice; beads are much faster.
     pub representation: Representation,
 }
 
 impl Model {
+    /// HYDROPRO type 4 with residues of 6.1 Å: about 1 ms for a small protein.
     pub const fn beads(primary: Primary, radius: f64) -> Self {
         Self {
             primary,
@@ -85,6 +88,7 @@ impl Model {
         }
     }
 
+    /// HYDROPRO types 1 (atoms, 2.9 Å) and 2 (residues, 4.8 Å).
     pub const fn shell(primary: Primary, radius: f64, sigma: SigmaRange) -> Self {
         Self {
             primary,
@@ -120,13 +124,21 @@ pub enum Representation {
 pub enum SigmaRange {
     /// Six values chosen from shell sizes of about 300 and 1900 minibeads.
     Auto,
-    /// `count` evenly spaced values in `[min, max]` (m).
-    Linear { count: usize, min: f64, max: f64 },
+    /// `count` evenly spaced values in `[min, max]`.
+    Linear {
+        /// At least two, or there is nothing to extrapolate from.
+        count: usize,
+        /// Smallest σ (m); finer shells cost N³ in the number of minibeads.
+        min: f64,
+        /// Largest σ (m); too large leaves no minibead inside the model.
+        max: f64,
+    },
 }
 
 /// Calculation options; the default reproduces the published method with exact arithmetic.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Options {
+    /// `Hydropro2011` only to compare with the original program.
     pub conventions: Conventions,
     /// Add the model volume's own contribution, `6ηV` to rotational friction and `2.5V` to
     /// `[η]M/N_A` (HYDRO++). Needed for one bead or collinear beads; makes a sphere exact.
@@ -159,6 +171,7 @@ pub struct Properties {
     pub radius_of_gyration: f64,
     /// Volume of the union of beads (m³).
     pub volume: f64,
+    /// Comparable across properties: their spread reflects shape and hydration.
     pub equivalent_radii: EquivalentRadii,
 }
 
@@ -166,28 +179,50 @@ pub struct Properties {
 #[non_exhaustive]
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct EquivalentRadii {
+    /// The usual "hydrodynamic radius" (Stokes).
     pub translation: f64,
+    /// `√(5/3) R_g`, so a solid sphere gives its own radius.
     pub gyration: f64,
+    /// Dry size; hydrodynamic radii exceed it through shape and hydration.
     pub volume: f64,
     /// From each relaxation time τ₁…τ₅.
     pub rotation: [f64; 5],
+    /// From the harmonic mean relaxation time (HYDROPRO: harmonic mean of the five radii).
     pub rotation_harmonic: f64,
+    /// Einstein's `[η]` of a sphere.
     pub intrinsic_viscosity: f64,
     /// Half the longest distance.
     pub longest_distance: f64,
 }
 
+/// Why a calculation could not be done.
 #[non_exhaustive]
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum Error {
+    /// An `ATOM`/`HETATM` record too short or without numeric coordinates.
     #[error("malformed PDB record on line {line}")]
-    Pdb { line: usize },
+    Pdb {
+        /// 1-based line number.
+        line: usize,
+    },
+    /// No beads given, or none selected from the structure (e.g. no Cα atoms).
     #[error("no beads")]
     EmptyModel,
+    /// A bead with a non-finite position or non-positive radius.
     #[error("bead {index} has a non-finite position or a non-positive radius")]
-    InvalidBead { index: usize },
+    InvalidBead {
+        /// Position in the bead list.
+        index: usize,
+    },
+    /// Two beads at the same position, e.g. duplicated atoms; their interaction is undefined.
     #[error("beads {first} and {second} are at the same position")]
-    CoincidentBeads { first: usize, second: usize },
+    CoincidentBeads {
+        /// Position of the first in the bead list.
+        first: usize,
+        /// Position of the second.
+        second: usize,
+    },
+    /// A non-positive or non-finite value in `Conditions`.
     #[error("temperature, viscosity, molar mass, specific volume and density must be positive")]
     InvalidConditions,
     /// The model can rotate about some axis without friction: one bead, or beads on a line.
@@ -198,8 +233,10 @@ pub enum Error {
     /// Numerical breakdown of the interaction matrix despite valid input.
     #[error("hydrodynamic interaction matrix is not positive definite")]
     IndefiniteMobility,
+    /// The dense interaction matrix (72N² bytes for N beads) or a lattice did not fit.
     #[error("not enough memory for the hydrodynamic interaction matrix")]
     OutOfMemory,
+    /// A non-positive or non-finite radius or σ in `Model`.
     #[error("model parameters must be positive and finite")]
     InvalidModel,
     /// The grid estimate of volume and radius of gyration found no stable spacing.
@@ -214,6 +251,11 @@ pub enum Error {
 }
 
 /// Properties of a macromolecule from its structure.
+///
+/// # Errors
+///
+/// Invalid `conditions` or `model`, a structure giving no usable beads, a model that can
+/// rotate without friction, or a calculation too large for memory (see [`Error`]).
 pub fn compute(
     structure: &Structure,
     model: &Model,
@@ -242,6 +284,11 @@ pub fn compute(
 }
 
 /// Properties of a rigid bead model.
+///
+/// # Errors
+///
+/// Invalid beads or `conditions`, beads that can rotate without friction (one bead, or all
+/// on a line; see [`Options::volume_correction`]), or a model too large for memory.
 pub fn compute_beads(
     beads: &[Bead],
     conditions: &Conditions,

@@ -7,9 +7,11 @@ const ANGSTROM: f64 = 1e-10;
 /// Atoms of a macromolecule.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Structure {
+    /// In file order; all `MODEL`s of a PDB file together.
     pub atoms: Vec<Atom>,
 }
 
+/// One atom record; enough to choose primary beads.
 #[non_exhaustive]
 #[derive(Clone, Debug, PartialEq)]
 pub struct Atom {
@@ -17,6 +19,7 @@ pub struct Atom {
     pub position: [f64; 3],
     /// PDB atom-name field, columns 13–16 unchanged (alignment encodes the element).
     pub name: String,
+    /// Residue name, e.g. `ALA` or `HOH`; identifies water.
     pub residue_name: String,
     /// `HETATM` rather than `ATOM` record.
     pub hetero: bool,
@@ -44,6 +47,10 @@ impl Atom {
 impl Structure {
     /// Reads `ATOM` and `HETATM` records; everything else is ignored. All `MODEL`s are read, as
     /// biological-assembly files need; pass one model of an NMR ensemble.
+    ///
+    /// # Errors
+    ///
+    /// [`Error::Pdb`] for an atom record too short or without numeric coordinates.
     pub fn from_pdb(text: &str) -> Result<Self, Error> {
         let atoms = text
             .lines()
