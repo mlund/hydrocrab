@@ -8,10 +8,20 @@ readme = "README.md"
 keywords = ["hydrodynamics", "diffusion", "protein", "bead-model", "biophysics"]
 categories = ["science"]
 
+[features]
+default = ["parallel"]
+# Multithreaded linear algebra; disable for wasm32.
+parallel = ["faer/rayon"]
+
 [dependencies]
+faer = { version = "0.24.4", default-features = false, features = ["std", "linalg"] }
+nalgebra = "0.35"
+thiserror = "2"
 
 [lints.clippy]
 nursery = { level = "warn", priority = -1 }
+# mul_add obscures the formulas and is a slow software call on wasm32.
+suboptimal_flops = "allow"
 # Library must not panic at run time (also targets WASM, where a panic aborts the host call).
 unwrap_used = "warn"
 expect_used = "warn"
@@ -19,3 +29,6 @@ panic = "warn"
 todo = "warn"
 unimplemented = "warn"
 unreachable = "warn"
+
+[dev-dependencies]
+approx = "0.5"

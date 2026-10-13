@@ -28,7 +28,7 @@ collinear beads. Oracle: `sphere` aborts ("Problem with LU decomposition"); `dim
 without any rotational correction, and a 6ηV volume correction would change lysozyme τ by
 tens of percent, so it can't be the silent default.
 
-Decision: `Exact` returns an error when Ξrr is ill-conditioned. `compute_beads` offers an
-opt-in rotational volume correction, `Ξrr += 6ηV` (reduced: `V/π`), which makes a single
-sphere give exact Stokes D_t and D_r. Off by default, so protein results keep the paper's
-calibration.
+Decision: `Exact` returns an error when rotation is degenerate. `Options::volume_correction`
+(opt-in, HYDRO++ style) adds the model volume's own terms, `6ηV` to rotational friction and
+`2.5V` to `[η]M/N_A`, so one sphere gives exact Stokes and Einstein values. Off by default, so
+protein results keep the paper's calibration.
