@@ -1,0 +1,148 @@
+      ------------------------------------------------------------
+                 HYDROPRO, Version 10, September 2011   
+              A. Ortega, D. Amoros, J. Garcia de la Torre, 
+      "Prediction of hydrodynamic and other solution properties of 
+          rigid proteins from atomic- and residue-level models" 
+                Biophys. J. 101, 892-898 (2011). 
+      ------------------------------------------------------------
+
+
+                          SUMMARY OF DATA AND RESULTS
+  
+                            This file : lysozyme48-2-res.txt          
+                                 Case : 4.8-lysozyme                  
+                      Structural file : 6lyz.pdb                      
+  
+  Radius of elements in primary model : 4.80 Angs.
+         Type of hydropro calculation : 2
+  
+                           Temperature:  20.0 centigrade
+                     Solvent viscosity:  0.01000 poise
+                      Molecular weight:    14320. Da
+        Solute partial specific volume: 0.702 cm^3/g
+                      Solution density: 1.000 g/cm^3
+  
+   Translational diffusion coefficient:  1.100E-06 cm^2/s
+                    Radius of gyration:  1.523E-07 cm
+                                Volume:  2.511E-20 cm^3
+      Rotational diffusion coefficient:  2.125E+07 s^-1
+                   Relaxation time (1):  9.580E-09 s
+                   Relaxation time (2):  9.001E-09 s
+                   Relaxation time (3):  8.865E-09 s
+                   Relaxation time (4):  7.432E-09 s
+                   Relaxation time (5):  7.431E-09 s
+      Harmonic mean (correlation) time:  8.369E-09 s
+                   Intrinsic viscosity:  3.428E+00 cm^3/g
+             Sedimentation coefficient:  1.925E+00 Svedberg
+  
+
+
+               Center of diffusion (x):  2.048E-07 cm
+               Center of diffusion (x):  1.784E-07 cm
+               Center of diffusion (x):  2.353E-07 cm
+
+           Generalized (6x6) diffusion matrix:  (Dtt  Dtr)
+
+                                                (Drt  Drr)
+
+
+  1.109E-06 -1.375E-08  4.965E-08     7.973E-03  2.228E-02  1.420E-02
+ -1.374E-08  1.090E-06 -1.397E-08     2.239E-02  2.299E-03 -5.915E-03
+  4.967E-08 -1.397E-08  1.123E-06     1.426E-02 -5.987E-03 -7.431E-03
+
+
+  7.973E-03  2.239E-02  1.426E-02     2.204E+07 -1.609E+06  3.889E+06
+  2.228E-02  2.299E-03 -5.987E-03    -1.609E+06  1.936E+07 -1.289E+06
+  1.420E-02 -5.915E-03 -7.431E-03     3.889E+06 -1.290E+06  2.234E+07
+
+                        List of equivalent radii
+
+                         Translational:  1.952E-07
+                             Gyration :  1.966E-07
+                               Volume :  1.817E-07
+                          Rotation (1):  2.100E-07
+                          Rotation (2):  2.056E-07
+                          Rotation (3):  2.046E-07
+                          Rotation (4):  1.929E-07
+                          Rotation (5):  1.929E-07
+                          Rotation (h):  1.997E-07
+                   Intrinsic viscosity:  1.982E-07
+                              Covolume:  2.061E-07
+                      Longest distance:  2.672E-07
+  
+                     Longest distance :  5.344E-07 cm
+
+
+
+                Calculation of scattering form factor, P vs h
+                                  h           P(h)
+                           0.00E+00       1.00E+00
+                           1.00E+06       9.94E-01
+                           2.00E+06       9.74E-01
+                           3.00E+06       9.42E-01
+                           4.00E+06       8.98E-01
+                           5.00E+06       8.45E-01
+                           6.00E+06       7.84E-01
+                           7.00E+06       7.17E-01
+                           8.00E+06       6.47E-01
+                           9.00E+06       5.76E-01
+                           1.00E+07       5.05E-01
+                           1.10E+07       4.37E-01
+                           1.20E+07       3.72E-01
+                           1.30E+07       3.13E-01
+                           1.40E+07       2.58E-01
+                           1.50E+07       2.11E-01
+                           1.60E+07       1.69E-01
+                           1.70E+07       1.34E-01
+                           1.80E+07       1.04E-01
+                           1.90E+07       8.01E-02
+                           2.00E+07       6.08E-02
+
+
+                          Distribution of distances
+
+         30 intervals between RMIN and RMAX centered at R; 
+                          Values of p(R)
+
+
+        RMIN(cm)    RMAX(cm)     R(cm)    p(R)(cm^(-1))
+        0.000E+00   2.000E-08   1.000E-08   9.403E+04
+        2.000E-08   4.000E-08   3.000E-08   5.410E+05
+        4.000E-08   6.000E-08   5.000E-08   1.247E+06
+        6.000E-08   8.000E-08   7.000E-08   2.035E+06
+        8.000E-08   1.000E-07   9.000E-08   2.828E+06
+        1.000E-07   1.200E-07   1.100E-07   3.643E+06
+        1.200E-07   1.400E-07   1.300E-07   4.333E+06
+        1.400E-07   1.600E-07   1.500E-07   4.816E+06
+        1.600E-07   1.800E-07   1.700E-07   5.014E+06
+        1.800E-07   2.000E-07   1.900E-07   4.949E+06
+        2.000E-07   2.200E-07   2.100E-07   4.629E+06
+        2.200E-07   2.400E-07   2.300E-07   4.078E+06
+        2.400E-07   2.600E-07   2.500E-07   3.365E+06
+        2.600E-07   2.800E-07   2.700E-07   2.608E+06
+        2.800E-07   3.000E-07   2.900E-07   1.932E+06
+        3.000E-07   3.200E-07   3.100E-07   1.391E+06
+        3.200E-07   3.400E-07   3.300E-07   9.777E+05
+        3.400E-07   3.600E-07   3.500E-07   6.579E+05
+        3.600E-07   3.800E-07   3.700E-07   4.147E+05
+        3.800E-07   4.000E-07   3.900E-07   2.437E+05
+        4.000E-07   4.200E-07   4.100E-07   1.342E+05
+        4.200E-07   4.400E-07   4.300E-07   6.875E+04
+        4.400E-07   4.600E-07   4.500E-07   3.072E+04
+        4.600E-07   4.800E-07   4.700E-07   1.045E+04
+        4.800E-07   5.000E-07   4.900E-07   2.376E+03
+        5.000E-07   5.200E-07   5.100E-07   2.842E+02
+        5.200E-07   5.400E-07   5.300E-07   8.337E-01
+        5.400E-07   5.600E-07   5.500E-07   0.000E+00
+        5.600E-07   5.800E-07   5.700E-07   0.000E+00
+        5.800E-07   6.000E-07   5.900E-07   0.000E+00
+
+           Check for normalization:
+           (RMAX-RMIN)*SUM(p(R))=  1.001E+00  SHOULD BE= 1
+
+
+          Monte Carlo simulation of covolume of bead models
+          Number of trials=      1000 divided into 10 subsets
+               Covolume=  2.934E-19 +-  2.495E-20 cm3
+
+

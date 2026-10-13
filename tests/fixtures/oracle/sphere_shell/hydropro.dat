@@ -1,0 +1,18 @@
+sphere_shell
+sphere_shell
+model.pdb
+2
+10.0,
+3,
+1.0,
+2.0,
+20.,               !T (C)
+0.01,              !ETA (poise)
+10000.,            !M (Da)
+0.73,              !vbar (cm3/g)
+1.0,               !solvent density (g/cm3)
+0                  !NQ
+0                  !NINT
+0,                 !MC trials
+1                  !IDIF
+*

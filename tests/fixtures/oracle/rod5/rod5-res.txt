@@ -1,0 +1,73 @@
+      ------------------------------------------------------------
+                 HYDROPRO, Version 10, September 2011   
+              A. Ortega, D. Amoros, J. Garcia de la Torre, 
+      "Prediction of hydrodynamic and other solution properties of 
+          rigid proteins from atomic- and residue-level models" 
+                Biophys. J. 101, 892-898 (2011). 
+      ------------------------------------------------------------
+
+
+                          SUMMARY OF DATA AND RESULTS
+  
+                            This file : rod5-res.txt                  
+                                 Case : rod5                          
+                      Structural file : model.pdb                     
+  
+  Radius of elements in primary model : 5.00 Angs.
+         Type of hydropro calculation : 4
+  
+                           Temperature:  20.0 centigrade
+                     Solvent viscosity:  0.01000 poise
+                      Molecular weight:    10000. Da
+        Solute partial specific volume: 0.730 cm^3/g
+                      Solution density: 1.000 g/cm^3
+  
+   Translational diffusion coefficient:  1.907E-06 cm^2/s
+                    Radius of gyration:  1.464E-07 cm
+                                Volume:  2.465E-21 cm^3
+      Rotational diffusion coefficient:  3.775E+10 s^-1
+                   Relaxation time (1):  3.542E-09 s
+                   Relaxation time (2):  8.818E-12 s
+                   Relaxation time (3):  8.818E-12 s
+                   Relaxation time (4):  2.209E-12 s
+                   Relaxation time (5):  2.209E-12 s
+      Harmonic mean (correlation) time:  4.415E-12 s
+                   Intrinsic viscosity:  8.902E-01 cm^3/g
+             Sedimentation coefficient:  2.113E+00 Svedberg
+  
+
+
+               Center of diffusion (x):  2.000E-07 cm
+               Center of diffusion (x):  0.000E+00 cm
+               Center of diffusion (x):  0.000E+00 cm
+
+           Generalized (6x6) diffusion matrix:  (Dtt  Dtr)
+
+                                                (Drt  Drr)
+
+
+  2.235E-06  0.000E+00  0.000E+00     0.000E+00  0.000E+00  0.000E+00
+  0.000E+00  1.744E-06  0.000E+00     0.000E+00  0.000E+00  0.000E+00
+  0.000E+00  0.000E+00  1.744E-06     0.000E+00  0.000E+00  0.000E+00
+
+
+  0.000E+00  0.000E+00  0.000E+00     1.132E+11  0.000E+00  0.000E+00
+  0.000E+00  0.000E+00  0.000E+00     0.000E+00  4.706E+07  0.000E+00
+  0.000E+00  0.000E+00  0.000E+00     0.000E+00  0.000E+00  4.706E+07
+
+                        List of equivalent radii
+
+                         Translational:  1.126E-07
+                             Gyration :  1.890E-07
+                               Volume :  8.518E-08
+                          Rotation (1):  1.531E-07
+                          Rotation (2):  2.079E-08
+                          Rotation (3):  2.079E-08
+                          Rotation (4):  1.311E-08
+                          Rotation (5):  1.311E-08
+                          Rotation (h):  1.959E-08
+                   Intrinsic viscosity:  1.140E-07
+                      Longest distance:  2.500E-07
+  
+                     Longest distance :  5.000E-07 cm
+

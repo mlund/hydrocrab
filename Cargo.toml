@@ -1,0 +1,21 @@
+[package]
+name = "hydrobeads"
+version = "0.1.0"
+edition = "2024"
+description = "Hydrodynamic properties of rigid macromolecules from bead and shell models."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+keywords = ["hydrodynamics", "diffusion", "protein", "bead-model", "biophysics"]
+categories = ["science"]
+
+[dependencies]
+
+[lints.clippy]
+nursery = { level = "warn", priority = -1 }
+# Library must not panic at run time (also targets WASM, where a panic aborts the host call).
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "warn"
+unimplemented = "warn"
+unreachable = "warn"

@@ -1,0 +1,5 @@
+/target
+# Proprietary binaries, copyrighted PDFs and decompiler evidence: local only.
+/reference
+CLAUDE.md
+TODO.md
