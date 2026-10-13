@@ -15,18 +15,22 @@ Per σ, from the filling model (not the shell):
 
 Both go through the σ → 0 extrapolation (see extrapolation.md).
 
-## Bead modes 3, 4 (observed)
+## Bead modes 3, 4 (observed; reproduces oracle dimers to 4 figures)
 
-Cubic-grid estimate over the primary spheres:
+Cubic grid over the primary spheres (`filling_square_`, target `N = 4000`):
 
-1. `V₀ = (4/3)π Σ a³` (overlap ignored).
-2. Grid spacing `h = 0.1 (3V₀ / 4π)^0.333`.
-3. Count grid points strictly inside any primary sphere (`|p − c| < a`), over the primary
-   bounding box.
-4. Accept if `3200 ≤ N_in ≤ 4800`; else `h ← h (N_in / 4000)^0.333` and repeat.
-5. `V = N_in · h³` (box volume / grid cells; to confirm), `R_g` = point-mass R_g of inside points.
+1. `V₀ = (4/3)π Σ a³` (overlap ignored; π = 3.1416).
+2. Box per axis: `[min(c − a), max(c + a)]`. Spacing `h = 0.1 (3V₀/4π)^0.333`.
+3. Points at box corners: `x = x_min + i h`, `i = 0 … n_x − 1`, `n_x = ⌊(x_max − x_min)/h + 1⌋`.
+4. A point is inside if `|p − c|² < a²` (strict) for some bead.
+5. Accept if `0.8N ≤ n_in ≤ 1.2N`; else `h ← h (n_in/N)^0.333333` and rebuild. No iteration cap.
+6. `V = n_in V_box / (n_x n_y n_z)`. Inside points are written (x outermost, z innermost) to
+   a scratch file that is never rewound between refinements; `R_g` is the point-mass R_g of
+   the first `n_in` points read back, so earlier, coarser passes leak in (quirk #10).
 
-To confirm: grid counts per axis and the exact cell-volume expression.
+The corner grid covers less than the box when `(x_max − x_min)/h` isn't whole, and
+`V_box/(n_x n_y n_z)` isn't the cell volume, so V is biased (about −2 to −4 % for dimers).
+`Exact` uses cell centres and `V = n_in h³` instead.
 
 ## Longest distance (observed)
 

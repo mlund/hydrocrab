@@ -26,17 +26,14 @@ pub const fn oracle_conditions() -> Conditions {
     }
 }
 
-/// `CA` atoms of a PDB file as beads of one radius (Å).
+/// Every atom of a PDB file as a bead of one radius (Å).
 pub fn pdb_beads(relative: &str, radius_angstrom: f64) -> Vec<Bead> {
-    let text = std::fs::read_to_string(fixture(relative)).unwrap();
-    text.lines()
-        .filter(|l| l.starts_with("ATOM"))
-        .map(|l| {
-            let coord = |r: std::ops::Range<usize>| l[r].trim().parse::<f64>().unwrap() * ANGSTROM;
-            Bead {
-                position: [coord(30..38), coord(38..46), coord(46..54)],
-                radius: radius_angstrom * ANGSTROM,
-            }
+    structure(relative)
+        .atoms
+        .iter()
+        .map(|atom| Bead {
+            position: atom.position,
+            radius: radius_angstrom * ANGSTROM,
         })
         .collect()
 }
@@ -70,3 +67,7 @@ pub fn printed_all(relative: &str, label: &str) -> Vec<f64> {
 pub const CM: f64 = 1e-2;
 pub const CM2_PER_S: f64 = 1e-4;
 pub const CM3_PER_G: f64 = 1e-3;
+
+pub fn structure(relative: &str) -> hydrobeads::Structure {
+    hydrobeads::Structure::from_pdb(&std::fs::read_to_string(fixture(relative)).unwrap()).unwrap()
+}

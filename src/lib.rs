@@ -7,10 +7,17 @@
 mod constants;
 mod diffusion;
 mod friction;
+mod geometry;
+mod hydrodynamics;
 mod mobility;
+mod primary;
+mod radii;
+mod structure;
 mod viscosity;
 
 use nalgebra::Vector3;
+
+pub use structure::{Atom, Structure};
 
 /// A rigid sphere of the hydrodynamic model.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -24,6 +31,10 @@ pub struct Bead {
 impl Bead {
     fn centre(&self) -> Vector3<f64> {
         Vector3::from(self.position)
+    }
+
+    fn volume(&self) -> f64 {
+        4.0 / 3.0 * std::f64::consts::PI * self.radius.powi(3)
     }
 }
 
@@ -50,6 +61,14 @@ pub enum Conventions {
     Exact,
     /// Reproduce HYDROPRO 10 (2011) output, including its approximations (`docs/re/quirks.md`).
     Hydropro2011,
+}
+
+/// How a structure becomes a hydrodynamic model (HYDROPRO's calculation types).
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Model {
+    /// One bead of the given radius (m) per residue, used directly (type 4).
+    ResidueBeads { radius: f64 },
 }
 
 /// Calculation options; the default reproduces the published method with exact arithmetic.
@@ -79,11 +98,37 @@ pub struct Properties {
     pub harmonic_mean_relaxation_time: f64,
     /// Intrinsic viscosity (m³/kg).
     pub intrinsic_viscosity: f64,
+    /// Sedimentation coefficient (s; 1 Svedberg = 10⁻¹³ s).
+    pub sedimentation_coefficient: f64,
+    /// Largest extent of the model, bead surfaces included (m).
+    pub longest_distance: f64,
+    /// Radius of gyration of the model volume (m).
+    pub radius_of_gyration: f64,
+    /// Volume of the union of beads (m³).
+    pub volume: f64,
+    pub equivalent_radii: EquivalentRadii,
+}
+
+/// Radius of the sphere with the same value of each property (m).
+#[non_exhaustive]
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct EquivalentRadii {
+    pub translation: f64,
+    pub gyration: f64,
+    pub volume: f64,
+    /// From each relaxation time τ₁…τ₅.
+    pub rotation: [f64; 5],
+    pub rotation_harmonic: f64,
+    pub intrinsic_viscosity: f64,
+    /// Half the longest distance.
+    pub longest_distance: f64,
 }
 
 #[non_exhaustive]
 #[derive(Debug, thiserror::Error, PartialEq, Eq)]
 pub enum Error {
+    #[error("malformed PDB record on line {line}")]
+    Pdb { line: usize },
     #[error("no beads")]
     EmptyModel,
     #[error("bead {index} has a non-finite position or a non-positive radius")]
@@ -102,6 +147,32 @@ pub enum Error {
     IndefiniteMobility,
     #[error("not enough memory for the hydrodynamic interaction matrix")]
     OutOfMemory,
+    #[error("model parameters must be positive and finite")]
+    InvalidModel,
+    /// The grid estimate of volume and radius of gyration found no stable spacing.
+    #[error("volume grid did not converge")]
+    VolumeNotConverged,
+}
+
+/// Properties of a macromolecule from its structure.
+pub fn compute(
+    structure: &Structure,
+    model: &Model,
+    conditions: &Conditions,
+    options: &Options,
+) -> Result<Properties, Error> {
+    validate_conditions(conditions)?;
+    let policy = constants::Policy::from(options.conventions);
+    match *model {
+        Model::ResidueBeads { radius } => {
+            if !(radius.is_finite() && radius > 0.0) {
+                return Err(Error::InvalidModel);
+            }
+            let beads = primary::residue_beads(structure, radius, policy.all_alternate_locations);
+            validate_beads(&beads)?;
+            bead_model(&beads, conditions, &policy, options.volume_correction)
+        }
+    }
 }
 
 /// Properties of a rigid bead model.
@@ -110,49 +181,30 @@ pub fn compute_beads(
     conditions: &Conditions,
     options: &Options,
 ) -> Result<Properties, Error> {
-    validate(beads, conditions)?;
+    validate_beads(beads)?;
+    validate_conditions(conditions)?;
     let policy = constants::Policy::from(options.conventions);
-    let origin = if policy.centre_on_centroid {
-        centroid(beads)
-    } else {
-        Vector3::zeros()
-    };
-    let centred: Vec<Bead> = beads
-        .iter()
-        .map(|b| Bead {
-            position: (b.centre() - origin).into(),
-            ..*b
-        })
-        .collect();
-    let volume: f64 = beads
-        .iter()
-        .map(|b| 4.0 / 3.0 * std::f64::consts::PI * b.radius.powi(3))
-        .sum();
-
-    let gram = mobility::Gram::new(&centred, conditions.viscosity)?;
-    let mut friction = friction::Friction::rigid_body(&gram);
-    if options.volume_correction {
-        friction.add_to_rotation(6.0 * conditions.viscosity * volume);
-    }
-    friction.add_rotation_floor(policy.rotation_floor);
-    let diffusion =
-        diffusion::Diffusion::from_friction(&friction, policy.boltzmann * conditions.temperature)?;
-    let relaxation_times = diffusion.relaxation_times();
-    let mut viscosity_volume = viscosity::intrinsic_viscosity_volume(&gram, conditions.viscosity)?;
-    if options.volume_correction {
-        viscosity_volume += 2.5 * volume;
-    }
-    Ok(Properties {
-        translational_diffusion: diffusion.translational(),
-        rotational_diffusion: diffusion.rotational(),
-        centre_of_diffusion: (Vector3::from(diffusion.centre()) + origin).into(),
-        relaxation_times,
-        harmonic_mean_relaxation_time: diffusion::harmonic_mean(&relaxation_times),
-        intrinsic_viscosity: viscosity_volume * policy.avogadro / conditions.molar_mass,
-    })
+    bead_model(beads, conditions, &policy, options.volume_correction)
 }
 
-fn validate(beads: &[Bead], conditions: &Conditions) -> Result<(), Error> {
+fn bead_model(
+    beads: &[Bead],
+    conditions: &Conditions,
+    policy: &constants::Policy,
+    volume_correction: bool,
+) -> Result<Properties, Error> {
+    let hydrodynamics =
+        hydrodynamics::Hydrodynamics::of_beads(beads, conditions, policy, volume_correction)?;
+    let geometry = geometry::Geometry::of_beads(beads, policy.volume_grid)?;
+    Ok(radii::properties(
+        &hydrodynamics,
+        &geometry,
+        conditions,
+        policy,
+    ))
+}
+
+fn validate_beads(beads: &[Bead]) -> Result<(), Error> {
     if beads.is_empty() {
         return Err(Error::EmptyModel);
     }
@@ -173,6 +225,10 @@ fn validate(beads: &[Bead], conditions: &Conditions) -> Result<(), Error> {
             });
         }
     }
+    Ok(())
+}
+
+fn validate_conditions(conditions: &Conditions) -> Result<(), Error> {
     let Conditions {
         temperature,
         viscosity,
@@ -192,8 +248,4 @@ fn validate(beads: &[Bead], conditions: &Conditions) -> Result<(), Error> {
     } else {
         Err(Error::InvalidConditions)
     }
-}
-
-fn centroid(beads: &[Bead]) -> Vector3<f64> {
-    beads.iter().map(Bead::centre).sum::<Vector3<f64>>() / beads.len() as f64
 }

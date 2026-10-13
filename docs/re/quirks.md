@@ -4,7 +4,7 @@
 
 | # | Original behaviour | Effect | Exact | Legacy |
 |---|---|---|---|---|
-| 1 | Cube roots as `x^0.333` | radii biased by `x^(−0.000333)`; shell-mode V, τ, [η] shift after radius round-trip | `cbrt` | `powf(0.333)` |
+| 1 | Cube roots as `x^0.333`, applied to CGS values | not scale invariant: for protein volumes (~10⁻²⁰ cm³) every equivalent radius is ~1.5 % too large; shell-mode V, τ, [η] inherit it through the radius round trip | `cbrt` | `powf(0.333)` on cm³ |
 | 2 | 2011 constants (k=1.3805e-16, N_A=6.023e23, π=3.1416) | ~0.01–0.05 % shifts | CODATA 2018, f64 π | 2011 values |
 | 3 | `Ξrr += 10⁻⁴ tr(Ξrr) I`; volume correction flags never set | negligible for proteins, but it alone keeps Ξrr invertible for collinear beads, whose axial rotation then comes out meaningless (dimer: D_r ≈ 10¹² s⁻¹); a single bead fails outright | no regulariser; degenerate Ξrr → error (see below) | regulariser |
 | 4 | Shell modes: D_r, tensor, centre of diffusion at smallest σ, not extrapolated | D_t and D_r from different models | extrapolate D_r; τ_h from extrapolated τ_k; a_R(h) from τ_h | as original |
@@ -12,6 +12,9 @@
 | 6 | Covolume not reset between input cases | stale value reported | n/a (no covolume in v1; no shared state) | n/a |
 | 7 | `L_max` written in Å in summary files for bead modes | unit error | n/a (no file output in v1) | n/a |
 | 8 | Centre-of-diffusion lines all labelled "(x)" | cosmetic | n/a | n/a |
+| 10 | Bead-mode R_g: the grid's scratch file isn't rewound between refinements, so R_g uses the first n points written over all passes (coarse ones first) | lysozyme R_g 15.42 Å instead of 16.34 Å for the accepted grid; correct only if the first grid is accepted | R_g of the accepted grid's points | stale points |
+| 11 | All alternate locations (altLoc) are kept | duplicate, nearly coincident beads | first location (blank or `A`) | all |
+| 12 | π = 3.1416 in unit conversions | ~2×10⁻⁶ relative | f64 π | f64 π (below printed precision; not reproduced) |
 | 9 | Hydrogen test checks column 14 only | `H` in column 13 kept | element column 77–78 if present, else name | column 14 |
 
 Oracle observation: mode-4 lysozyme under emulation reproduces all printed scalars exactly;

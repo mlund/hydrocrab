@@ -278,3 +278,69 @@ fn invalid_input_is_reported_with_its_cause() {
         Err(Error::InvalidConditions)
     );
 }
+
+#[test]
+fn touching_dimer_volume_and_gyration_match_original() {
+    let case = "oracle/dimer_touching/dimer_touching-res.txt";
+    let dimer = pdb_beads("oracle/dimer_touching/model.pdb", 5.0);
+
+    let props = compute_beads(&dimer, &oracle_conditions(), &LEGACY).unwrap();
+
+    assert_relative_eq!(
+        props.volume,
+        printed(case, "Volume:") * 1e-6,
+        max_relative = PRINTED
+    );
+    assert_relative_eq!(
+        props.radius_of_gyration,
+        printed(case, "Radius of gyration") * common::CM,
+        max_relative = PRINTED
+    );
+}
+
+#[test]
+fn sphere_volume_and_gyration_are_close_to_exact() {
+    let radius = 2.0e-9;
+    let sphere = [Bead {
+        position: [0.0; 3],
+        radius,
+    }];
+    let options = Options {
+        volume_correction: true,
+        ..Options::default()
+    };
+
+    let props = compute_beads(&sphere, &water_20c(), &options).unwrap();
+
+    // Grid estimate with ~4000 points: within 1 %.
+    assert_relative_eq!(
+        props.volume,
+        4.0 / 3.0 * PI * radius.powi(3),
+        max_relative = 0.01
+    );
+    assert_relative_eq!(
+        props.radius_of_gyration,
+        (0.6_f64).sqrt() * radius,
+        max_relative = 0.01
+    );
+}
+
+#[test]
+fn widely_spaced_beads_do_not_exhaust_memory() {
+    // Bounding box ~10⁹ times the bead volume: a dense grid over it would not fit.
+    let bead = |x: f64, y: f64, z: f64| Bead {
+        position: [x, y, z],
+        radius: 1e-10,
+    };
+    let sparse = [
+        bead(0.0, 0.0, 0.0),
+        bead(1e-7, 0.0, 0.0),
+        bead(0.0, 1e-7, 0.0),
+        bead(0.0, 0.0, 1e-7),
+    ];
+
+    let props = compute_beads(&sparse, &oracle_conditions(), &Options::default()).unwrap();
+
+    let bead_volumes = 4.0 * 4.0 / 3.0 * PI * 1e-30;
+    assert_relative_eq!(props.volume, bead_volumes, max_relative = 0.02);
+}
